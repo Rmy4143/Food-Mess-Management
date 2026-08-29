@@ -1,0 +1,6 @@
+{
+  "name": "KumKum Mess Management",
+  "description": "Professional native Android mess management system for student records, fees, Brevo OTP authentication, and cloud backups.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

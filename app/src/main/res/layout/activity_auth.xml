@@ -1,0 +1,861 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root_auth_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_light">
+
+    <!-- Top Soft Ambient Gradient/Aura -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="260dp"
+        android:background="@drawable/bg_hero_orange_gradient"
+        android:alpha="0.35" />
+
+    <!-- Centered Scrollable Main Content -->
+    <ScrollView
+        android:id="@+id/scroll_auth_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:minHeight="600dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="32dp">
+
+            <!-- STARTUP GREETING SEQUENCE HERO CONTAINER -->
+            <LinearLayout
+                android:id="@+id/container_startup_greeting"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="12dp"
+                android:paddingBottom="20dp"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <!-- Greeting Icon Badge with Glow -->
+                <FrameLayout
+                    android:id="@+id/frame_greeting_icon"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:background="@drawable/bg_summary_card_orange"
+                    android:elevation="4dp">
+
+                    <ImageView
+                        android:id="@+id/iv_greeting_icon"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Indian Hospitality Greeting"
+                        android:src="@drawable/ic_namaste_hands"
+                        app:tint="@color/orange_primary" />
+                </FrameLayout>
+
+                <!-- Greeting Animated Main Text -->
+                <TextView
+                    android:id="@+id/tv_greeting_main"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Khammaghani"
+                    android:textColor="@color/slate_900"
+                    android:textSize="32sp"
+                    android:textStyle="bold" />
+
+                <!-- Cultural Hospitality Tag -->
+                <TextView
+                    android:id="@+id/tv_greeting_sub"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_greeting_badge"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="6dp"
+                    android:text="पधारो सा 🙏 Warm Rajasthani Hospitality"
+                    android:textColor="@color/orange_primary_dark"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <!-- Greeting Progress Dots / Step Indicators -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/dot_step_1"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:layout_marginHorizontal="3dp"
+                        android:background="@drawable/bg_circle_red"
+                        android:backgroundTint="@color/orange_primary" />
+
+                    <View
+                        android:id="@+id/dot_step_2"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:layout_marginHorizontal="3dp"
+                        android:background="@drawable/bg_circle_red"
+                        android:backgroundTint="@color/orange_border" />
+
+                    <View
+                        android:id="@+id/dot_step_3"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:layout_marginHorizontal="3dp"
+                        android:background="@drawable/bg_circle_red"
+                        android:backgroundTint="@color/orange_border" />
+
+                    <View
+                        android:id="@+id/dot_step_4"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:layout_marginHorizontal="3dp"
+                        android:background="@drawable/bg_circle_red"
+                        android:backgroundTint="@color/orange_border" />
+
+                    <View
+                        android:id="@+id/dot_step_5"
+                        android:layout_width="8dp"
+                        android:layout_height="8dp"
+                        android:layout_marginHorizontal="3dp"
+                        android:background="@drawable/bg_circle_red"
+                        android:backgroundTint="@color/orange_border" />
+                </LinearLayout>
+
+                <!-- Quick Skip Action -->
+                <TextView
+                    android:id="@+id/tv_greeting_skip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="6dp"
+                    android:text="Skip to Login →"
+                    android:textColor="@color/slate_500"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+            <!-- MAIN AUTHENTICATION CONTAINER (CENTERED) -->
+            <LinearLayout
+                android:id="@+id/container_main_auth"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <!-- TOP BRANDING PILL -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_top_branding"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="24dp"
+                    app:cardElevation="3dp"
+                    app:strokeColor="@color/border_subtle"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="8dp">
+
+                        <ImageView
+                            android:layout_width="30dp"
+                            android:layout_height="30dp"
+                            android:contentDescription="KumKum Mess"
+                            android:src="@drawable/ic_kumkum_logo" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="KumKum "
+                                android:textColor="@color/slate_900"
+                                android:textSize="17sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Mess"
+                                android:textColor="@color/orange_primary"
+                                android:textSize="17sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- CENTERED FLOATING LOGIN CARD (Inspired by Reference Composition) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_auth_form"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="28dp"
+                    app:cardElevation="4dp"
+                    app:strokeColor="#E2E8F0"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="24dp"
+                        android:paddingTop="26dp"
+                        android:paddingBottom="24dp">
+
+                        <!-- Brand Icon Emblem Inside Card -->
+                        <FrameLayout
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:layout_marginBottom="14dp"
+                            android:background="@drawable/bg_summary_card_orange">
+
+                            <ImageView
+                                android:id="@+id/iv_card_brand_emblem"
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:layout_gravity="center"
+                                android:contentDescription="Brand Emblem"
+                                android:src="@drawable/ic_food_dish"
+                                app:tint="@color/orange_primary" />
+                        </FrameLayout>
+
+                        <!-- Primary Card Heading -->
+                        <TextView
+                            android:id="@+id/tv_auth_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif"
+                            android:text="Sign In To Your Account."
+                            android:textColor="@color/slate_900"
+                            android:textSize="23sp"
+                            android:textStyle="bold" />
+
+                        <!-- Subtitle -->
+                        <TextView
+                            android:id="@+id/tv_auth_subtitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Enter your email to receive an instant verification code."
+                            android:textColor="@color/slate_500"
+                            android:textSize="13sp" />
+
+                        <!-- Switch Mode Pill (Sign In / Create Account) -->
+                        <LinearLayout
+                            android:id="@+id/container_auth_tabs"
+                            android:layout_width="match_parent"
+                            android:layout_height="44dp"
+                            android:layout_marginTop="18dp"
+                            android:background="@drawable/bg_chip_filter_unselected"
+                            android:orientation="horizontal"
+                            android:padding="3dp">
+
+                            <TextView
+                                android:id="@+id/tab_login"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_chip_filter_selected"
+                                android:gravity="center"
+                                android:text="Sign In"
+                                android:textColor="@color/white"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tab_register"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_weight="1"
+                                android:background="@null"
+                                android:gravity="center"
+                                android:text="Create Account"
+                                android:textColor="@color/slate_500"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <!-- FORM STEP (SIGN IN & REGISTER) -->
+                        <LinearLayout
+                            android:id="@+id/container_form_step"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:orientation="vertical">
+
+                            <!-- Registration Only Fields -->
+                            <LinearLayout
+                                android:id="@+id/container_register_fields"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:visibility="gone"
+                                tools:visibility="visible">
+
+                                <!-- Full Name -->
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Full Name"
+                                    android:textColor="@color/slate_700"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+
+                                <com.google.android.material.textfield.TextInputLayout
+                                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    app:boxCornerRadiusBottomEnd="14dp"
+                                    app:boxCornerRadiusBottomStart="14dp"
+                                    app:boxCornerRadiusTopEnd="14dp"
+                                    app:boxCornerRadiusTopStart="14dp"
+                                    app:boxStrokeColor="@color/orange_primary"
+                                    app:hintEnabled="false"
+                                    app:startIconDrawable="@drawable/ic_person"
+                                    app:startIconTint="@color/slate_400">
+
+                                    <com.google.android.material.textfield.TextInputEditText
+                                        android:id="@+id/et_auth_owner_name"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:hint="e.g. Ramesh Kumar"
+                                        android:inputType="textPersonName"
+                                        android:textColor="@color/slate_900"
+                                        android:textSize="14sp" />
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                                <!-- Mobile Number -->
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:text="Mobile Number"
+                                    android:textColor="@color/slate_700"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+
+                                <com.google.android.material.textfield.TextInputLayout
+                                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    app:boxCornerRadiusBottomEnd="14dp"
+                                    app:boxCornerRadiusBottomStart="14dp"
+                                    app:boxCornerRadiusTopEnd="14dp"
+                                    app:boxCornerRadiusTopStart="14dp"
+                                    app:boxStrokeColor="@color/orange_primary"
+                                    app:hintEnabled="false"
+                                    app:startIconDrawable="@drawable/ic_phone"
+                                    app:startIconTint="@color/slate_400">
+
+                                    <com.google.android.material.textfield.TextInputEditText
+                                        android:id="@+id/et_auth_mobile"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:hint="+91 9876543210"
+                                        android:inputType="phone"
+                                        android:textColor="@color/slate_900"
+                                        android:textSize="14sp" />
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                                <!-- Mess Name -->
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:text="Mess Name"
+                                    android:textColor="@color/slate_700"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+
+                                <com.google.android.material.textfield.TextInputLayout
+                                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    app:boxCornerRadiusBottomEnd="14dp"
+                                    app:boxCornerRadiusBottomStart="14dp"
+                                    app:boxCornerRadiusTopEnd="14dp"
+                                    app:boxCornerRadiusTopStart="14dp"
+                                    app:boxStrokeColor="@color/orange_primary"
+                                    app:hintEnabled="false"
+                                    app:startIconDrawable="@drawable/ic_food_dish"
+                                    app:startIconTint="@color/slate_400">
+
+                                    <com.google.android.material.textfield.TextInputEditText
+                                        android:id="@+id/et_auth_mess_name"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:hint="KumKum Mess &amp; Tiffin"
+                                        android:inputType="textCapWords"
+                                        android:textColor="@color/slate_900"
+                                        android:textSize="14sp" />
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                                <!-- Mess Address -->
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:text="Mess Address"
+                                    android:textColor="@color/slate_700"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+
+                                <com.google.android.material.textfield.TextInputLayout
+                                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    app:boxCornerRadiusBottomEnd="14dp"
+                                    app:boxCornerRadiusBottomStart="14dp"
+                                    app:boxCornerRadiusTopEnd="14dp"
+                                    app:boxCornerRadiusTopStart="14dp"
+                                    app:boxStrokeColor="@color/orange_primary"
+                                    app:hintEnabled="false"
+                                    app:startIconDrawable="@drawable/ic_location"
+                                    app:startIconTint="@color/slate_400">
+
+                                    <com.google.android.material.textfield.TextInputEditText
+                                        android:id="@+id/et_auth_mess_address"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:hint="Near College Road, Pune"
+                                        android:inputType="textPostalAddress"
+                                        android:textColor="@color/slate_900"
+                                        android:textSize="14sp" />
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                                <!-- Create 4-Digit MPIN -->
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:text="Create 4-Digit Security MPIN"
+                                    android:textColor="@color/slate_700"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+
+                                <com.google.android.material.textfield.TextInputLayout
+                                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    app:boxCornerRadiusBottomEnd="14dp"
+                                    app:boxCornerRadiusBottomStart="14dp"
+                                    app:boxCornerRadiusTopEnd="14dp"
+                                    app:boxCornerRadiusTopStart="14dp"
+                                    app:boxStrokeColor="@color/orange_primary"
+                                    app:hintEnabled="false"
+                                    app:passwordToggleEnabled="true"
+                                    app:startIconDrawable="@drawable/ic_lock"
+                                    app:startIconTint="@color/slate_400">
+
+                                    <com.google.android.material.textfield.TextInputEditText
+                                        android:id="@+id/et_auth_mpin"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:hint="4-digit PIN (e.g. 1234)"
+                                        android:inputType="numberPassword"
+                                        android:maxLength="4"
+                                        android:textColor="@color/slate_900"
+                                        android:textSize="14sp" />
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                            </LinearLayout>
+
+                            <!-- Email Field (Primary Input) -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:text="Email Address"
+                                android:textColor="@color/slate_700"
+                                android:textSize="12sp"
+                                android:textStyle="bold" />
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                app:boxCornerRadiusBottomEnd="14dp"
+                                app:boxCornerRadiusBottomStart="14dp"
+                                app:boxCornerRadiusTopEnd="14dp"
+                                app:boxCornerRadiusTopStart="14dp"
+                                app:boxStrokeColor="@color/orange_primary"
+                                app:hintEnabled="false"
+                                app:startIconDrawable="@drawable/ic_email"
+                                app:startIconTint="@color/slate_400">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/et_auth_email"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:hint="admin@kumkummess.com"
+                                    android:inputType="textEmailAddress"
+                                    android:textColor="@color/slate_900"
+                                    android:textSize="14sp" />
+                            </com.google.android.material.textfield.TextInputLayout>
+
+                            <!-- Remember For 30 Days Checkbox & Forgot Password Row -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <com.google.android.material.checkbox.MaterialCheckBox
+                                    android:id="@+id/cb_remember_me"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:checked="true"
+                                    android:minHeight="0dp"
+                                    android:minWidth="0dp"
+                                    android:text="Remember for 30 days"
+                                    android:textColor="@color/slate_600"
+                                    android:textSize="13sp"
+                                    app:buttonTint="@color/orange_primary" />
+
+                                <View
+                                    android:layout_width="0dp"
+                                    android:layout_height="1dp"
+                                    android:layout_weight="1" />
+
+                                <TextView
+                                    android:id="@+id/tv_forgot_mpin"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Reset MPIN"
+                                    android:textColor="@color/orange_primary_dark"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold"
+                                    android:visibility="gone" />
+                            </LinearLayout>
+
+                            <!-- Primary Action Button (Sign In / Register) -->
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btn_send_otp"
+                                android:layout_width="match_parent"
+                                android:layout_height="52dp"
+                                android:layout_marginTop="20dp"
+                                android:backgroundTint="@color/orange_primary"
+                                android:elevation="2dp"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:text="Sign In  ➔"
+                                android:textAllCaps="false"
+                                android:textColor="@color/white"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                app:cornerRadius="14dp" />
+
+                            <!-- Bottom Switch Prompt -->
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_horizontal"
+                                android:layout_marginTop="16dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/tv_switch_prompt"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Don't have an account? "
+                                    android:textColor="@color/slate_600"
+                                    android:textSize="13sp" />
+
+                                <TextView
+                                    android:id="@+id/tv_switch_action"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Sign Up"
+                                    android:textColor="@color/orange_primary_dark"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <!-- OR Divider -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="18dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <View
+                                    android:layout_width="0dp"
+                                    android:layout_height="1dp"
+                                    android:layout_weight="1"
+                                    android:background="@color/slate_200" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginHorizontal="12dp"
+                                    android:text="OR"
+                                    android:textColor="@color/slate_400"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold" />
+
+                                <View
+                                    android:layout_width="0dp"
+                                    android:layout_height="1dp"
+                                    android:layout_weight="1"
+                                    android:background="@color/slate_200" />
+                            </LinearLayout>
+
+                            <!-- Fast Access / Quick Demo Fill Button -->
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btn_demo_fill"
+                                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                                android:layout_width="match_parent"
+                                android:layout_height="46dp"
+                                android:layout_marginTop="14dp"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:text="⚡ Auto-Fill Demo Owner"
+                                android:textAllCaps="false"
+                                android:textColor="@color/slate_700"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                app:cornerRadius="12dp"
+                                app:strokeColor="@color/slate_300"
+                                app:strokeWidth="1dp" />
+
+                        </LinearLayout>
+
+                        <!-- OTP VERIFICATION STEP -->
+                        <LinearLayout
+                            android:id="@+id/container_otp_step"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:visibility="gone"
+                            tools:visibility="gone">
+
+                            <!-- Top Email Verification Badge -->
+                            <FrameLayout
+                                android:layout_width="60dp"
+                                android:layout_height="60dp"
+                                android:background="@drawable/bg_summary_card_orange"
+                                android:elevation="2dp">
+
+                                <ImageView
+                                    android:layout_width="32dp"
+                                    android:layout_height="32dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="Email Verification Code"
+                                    android:src="@drawable/ic_email"
+                                    app:tint="@color/orange_primary" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="14dp"
+                                android:text="Check Your Email"
+                                android:textColor="@color/slate_900"
+                                android:textSize="20sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tv_otp_sent_recipient"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:gravity="center"
+                                android:text="We sent a 6-digit verification code to your email."
+                                android:textColor="@color/slate_600"
+                                android:textSize="13sp" />
+
+                            <!-- 6-Digit OTP Field -->
+                            <com.google.android.material.textfield.TextInputLayout
+                                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                                android:layout_width="240dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="20dp"
+                                app:boxCornerRadiusBottomEnd="16dp"
+                                app:boxCornerRadiusBottomStart="16dp"
+                                app:boxCornerRadiusTopEnd="16dp"
+                                app:boxCornerRadiusTopStart="16dp"
+                                app:boxStrokeColor="@color/orange_primary"
+                                app:hintEnabled="false">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/et_otp_input"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:hint="••••••"
+                                    android:inputType="number"
+                                    android:letterSpacing="0.45"
+                                    android:maxLength="6"
+                                    android:textColor="@color/slate_900"
+                                    android:textSize="24sp"
+                                    android:textStyle="bold" />
+                            </com.google.android.material.textfield.TextInputLayout>
+
+                            <TextView
+                                android:id="@+id/tv_otp_error_msg"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:textColor="@color/danger_red"
+                                android:textSize="13sp"
+                                android:visibility="gone" />
+
+                            <!-- Verify OTP Button -->
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btn_verify_otp"
+                                android:layout_width="match_parent"
+                                android:layout_height="52dp"
+                                android:layout_marginTop="18dp"
+                                android:backgroundTint="@color/orange_primary"
+                                android:elevation="2dp"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:text="Verify &amp; Enter Dashboard  ➔"
+                                android:textAllCaps="false"
+                                android:textColor="@color/white"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                app:cornerRadius="14dp" />
+
+                            <!-- Resend Counter & Trigger Row -->
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="14dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/tv_resend_cooldown"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Resend code in 30s"
+                                    android:textColor="@color/slate_400"
+                                    android:textSize="13sp" />
+
+                                <TextView
+                                    android:id="@+id/tv_resend_button"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:text="Resend OTP"
+                                    android:textColor="@color/orange_primary_dark"
+                                    android:textSize="13sp"
+                                    android:textStyle="bold"
+                                    android:visibility="gone" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/tv_change_email"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:padding="6dp"
+                                android:text="← Change email address"
+                                android:textColor="@color/slate_600"
+                                android:textSize="13sp" />
+
+                        </LinearLayout>
+
+                        <!-- AUTH LOADING STATUS -->
+                        <LinearLayout
+                            android:id="@+id/container_auth_loading"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:visibility="gone">
+
+                            <ProgressBar
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_marginEnd="10dp"
+                                android:indeterminateTint="@color/orange_primary" />
+
+                            <TextView
+                                android:id="@+id/tv_loading_status"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Connecting to Brevo OTP Service..."
+                                android:textColor="@color/slate_600"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- BOTTOM SECURITY BADGE -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:contentDescription="Security Check"
+                        android:src="@drawable/ic_shield_check"
+                        app:tint="@color/green_emerald" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="Secured by Brevo Transactional OTP &amp; Local Encryption"
+                        android:textColor="@color/slate_500"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+</FrameLayout>

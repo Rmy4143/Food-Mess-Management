@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Geometric Balance Brand Orange Palette -->
+    <color name="orange_primary">#F97316</color>
+    <color name="orange_primary_dark">#EA580C</color>
+    <color name="orange_accent">#FB923C</color>
+    <color name="orange_light">#FFF7ED</color>
+    <color name="orange_surface_variant">#FFEDD5</color>
+    <color name="orange_border">#FED7AA</color>
+    
+    <!-- Neutral Slate Palette -->
+    <color name="white">#FFFFFF</color>
+    <color name="background_light">#FAFAFA</color>
+    <color name="surface_header">#FFFFFF</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="divider_color">#F1F5F9</color>
+    <color name="border_subtle">#F1F5F9</color>
+    
+    <color name="slate_50">#F8FAFC</color>
+    <color name="slate_100">#F1F5F9</color>
+    <color name="slate_200">#E2E8F0</color>
+    <color name="slate_300">#CBD5E1</color>
+    <color name="slate_400">#94A3B8</color>
+    <color name="slate_500">#64748B</color>
+    <color name="slate_600">#475569</color>
+    <color name="slate_700">#334155</color>
+    <color name="slate_800">#1E293B</color>
+    <color name="slate_900">#0F172A</color>
+    
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="text_muted">#94A3B8</color>
+    <color name="input_background">#F1F5F9</color>
+    <color name="input_stroke">#E2E8F0</color>
+    
+    <!-- Status Colors -->
+    <color name="status_active_bg">#DCFCE7</color>
+    <color name="status_active_text">#15803D</color>
+    <color name="status_inactive_bg">#FEE2E2</color>
+    <color name="status_inactive_text">#B91C1C</color>
+    <color name="danger_red">#EF4444</color>
+    <color name="danger_red_light">#FEF2F2</color>
+    <color name="danger_red_border">#FEE2E2</color>
+    <color name="black">#000000</color>
+
+    <!-- Payment & Tag Colors -->
+    <color name="green_emerald">#10B981</color>
+    <color name="green_dark">#047857</color>
+    <color name="green_light">#ECFDF5</color>
+    <color name="green_border">#A7F3D0</color>
+
+    <color name="amber_warning">#F59E0B</color>
+    <color name="amber_dark">#B45309</color>
+    <color name="amber_light">#FFFBEB</color>
+    <color name="amber_border">#FDE68A</color>
+
+    <color name="blue_primary">#2563EB</color>
+    <color name="blue_light">#EFF6FF</color>
+    <color name="blue_border">#BFDBFE</color>
+
+    <color name="whatsapp_green">#25D366</color>
+    <color name="linkedin_blue">#0A66C2</color>
+    <color name="call_blue">#0284C7</color>
+
+    <color name="brand_orange">#FF6B00</color>
+    <color name="brand_blue">#0284C7</color>
+    <color name="brand_crimson">#E11D48</color>
+    <color name="brand_crimson_btn">#E11D48</color>
+    <color name="badge_cyan_bg">#E0F2FE</color>
+    <color name="badge_cyan_text">#0369A1</color>
+    <color name="badge_orange_bg">#FFEDD5</color>
+    <color name="badge_orange_text">#C2410C</color>
+    <color name="badge_green_bg">#DCFCE7</color>
+    <color name="badge_green_text">#16A34A</color>
+    <color name="badge_yellow_bg">#FEF3C7</color>
+    <color name="badge_yellow_text">#B45309</color>
+    <color name="badge_blue_bg">#E0F2FE</color>
+    <color name="badge_blue_text">#0284C7</color>
+    <color name="border_card">#E5E7EB</color>
+    <color name="border_dashed">#CBD5E1</color>
+
+    <!-- Bottom Nav -->
+    <color name="nav_active">#FF6B00</color>
+    <color name="nav_inactive">#64748B</color>
+</resources>

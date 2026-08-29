@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">KumKum Mess</string>
+    <string name="app_full_name">KumKum Mess Management</string>
+    <string name="student_age_format">Age: %1$d yrs</string>
+    <string name="delete_confirmation_title">Delete Student?</string>
+    <string name="delete_confirmation_message">Are you sure you want to delete %1$s from the mess records? This action cannot be undone.</string>
+    <string name="delete_confirm_button">Delete</string>
+    <string name="cancel_button">Cancel</string>
+    <string name="student_deleted_success">Student record deleted successfully.</string>
+    <string name="student_saved_success">Student enrolled successfully.</string>
+    <string name="student_updated_success">Student details updated successfully.</string>
+</resources>

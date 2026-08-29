@@ -1,0 +1,12 @@
+{
+  "name": "food-mess-backend",
+  "version": "1.0.0",
+  "description": "Secure Server-Side Brevo OTP Backend for Food Mess Manager",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["brevo", "otp", "auth"],
+  "author": "Food Mess Manager",
+  "license": "ISC"
+}

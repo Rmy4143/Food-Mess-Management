@@ -1,0 +1,11 @@
+{
+  "name": "food-mess-manager",
+  "version": "1.0.0",
+  "description": "Food Mess Manager - Full Stack Android & Node.js Backend with Brevo OTP",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "server": "node server/server.js"
+  },
+  "dependencies": {}
+}
